@@ -13,16 +13,16 @@ const MONTHS = {
 };
 
 const PARTY_HEADERS = [
-  { key: 'fdi', name: "Fratelli d'Italia" },
-  { key: 'pd', name: 'Partito Democratico"'.replace('"', '') },
-  { key: 'm5s', name: 'Movimento 5 Stelle' },
-  { key: 'fi', name: 'Forza Italia' },
-  { key: 'lega', name: 'Lega' },
-  { key: 'avs', name: 'Alleanza Verdi e Sinistra' },
-  { key: 'az', name: 'Azione' },
-  { key: 'iv', name: 'Italia Viva' },
-  { key: '+eu', name: '+Europa' },
-  { key: 'nm', name: 'Noi Moderati' },
+  { keys: ['fdi'], name: "Fratelli d'Italia" },
+  { keys: ['pd'], name: 'Partito Democratico' },
+  { keys: ['m5s'], name: 'Movimento 5 Stelle' },
+  { keys: ['fi'], name: 'Forza Italia' },
+  { keys: ['lega'], name: 'Lega' },
+  { keys: ['avs'], name: 'Alleanza Verdi e Sinistra' },
+  { keys: ['az', 'azione'], name: 'Azione' },
+  { keys: ['iv'], name: 'Italia Viva' },
+  { keys: ['+eu', '+europa'], name: '+Europa' },
+  { keys: ['nm'], name: 'Noi Moderati' },
 ];
 
 function stripTags(html) {
@@ -35,18 +35,21 @@ function stripTags(html) {
     .trim();
 }
 
+function matchPartyHeader(cellText, keys) {
+  const tokens = cellText.toLowerCase().split(/[\s/()]+/).filter(Boolean);
+  return keys.some((k) => tokens.includes(k));
+}
+
 function parseDate(raw, fallbackYear = '2026') {
   const clean = String(raw || '').replace(/[–—-]/g, ' ').replace(/,/g, ' ').trim();
   const yearMatch = clean.match(/\b(202\d)\b/);
   const year = yearMatch ? yearMatch[1] : fallbackYear;
 
-  // Formato "10 13 Apr 2026" o "13 Apr 2026"
   const dmy = clean.match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*/);
   if (dmy && MONTHS[dmy[2].toLowerCase()]) {
     return `${year}-${MONTHS[dmy[2].toLowerCase()]}-${dmy[1].padStart(2, '0')}`;
   }
 
-  // Formato "Apr 10 13 2026" o "Apr 13 2026"
   const mdy = clean.match(/([A-Za-z]{3})[a-z]*\s+(?:\d{1,2}\s+)?(\d{1,2})/);
   if (mdy && MONTHS[mdy[1].toLowerCase()]) {
     return `${year}-${MONTHS[mdy[1].toLowerCase()]}-${mdy[2].padStart(2, '0')}`;
@@ -67,7 +70,7 @@ function findHeaderMapping(rows) {
 
     const colMap = PARTY_HEADERS.map((p) => ({
       name: p.name,
-      idx: lower.findIndex((h) => h.includes(p.key)),
+      idx: cells.findIndex((h) => matchPartyHeader(h, p.keys)),
     })).filter((c) => c.idx !== -1);
 
     if (colMap.length >= 5) {
@@ -78,6 +81,7 @@ function findHeaderMapping(rows) {
 
       return {
         headerRowIdx: r,
+        headers: cells,
         dateIdx: dateIdx !== -1 ? dateIdx : 0,
         firmIdx: firmIdx !== -1 ? firmIdx : 1,
         clientIdx,
@@ -119,11 +123,15 @@ async function run() {
 
   const polls = [];
   let currentYear = String(new Date().getFullYear());
+  let sampleDebugRow = null;
 
   for (const rowHtml of targetRows.slice(mapping.headerRowIdx + 1)) {
-    const cells = [...rowHtml.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/gis)].map((m) => stripTags(m[1]));
+    // Salta le righe di sola intestazione/colori (senza <td>)
+    if (!/<td/i.test(rowHtml)) continue;
 
-    // Se è una riga separatore dell'anno (es. "2026" o "2025")
+    const cells = [...rowHtml.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/gis)].map((m) => stripTags(m[1]));
+    if (!sampleDebugRow && cells.length >= 5) sampleDebugRow = cells;
+
     if (cells.length <= 2 && /^\s*202\d\s*$/.test(cells[0] || '')) {
       currentYear = cells[0].trim();
       continue;
@@ -162,7 +170,9 @@ async function run() {
   }
 
   if (polls.length === 0) {
-    console.log('Nessun sondaggio valido estratto. Prima riga dati:', targetRows[mapping.headerRowIdx + 1]?.slice(0, 200));
+    console.log('Headers rilevati:', JSON.stringify(mapping.headers));
+    console.log('Indici -> date:', mapping.dateIdx, 'firm:', mapping.firmIdx, 'colMap:', JSON.stringify(mapping.colMap));
+    console.log('Prima riga dati:', JSON.stringify(sampleDebugRow));
     return;
   }
 
