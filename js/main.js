@@ -1011,17 +1011,19 @@ function closeDrawer() {
    ========================================== */
 function getDefaultSinceDate() {
   const d = new Date();
-  d.setDate(d.getDate() - 30);
+  d.setDate(d.getDate() - 7);
   return d.toISOString().slice(0, 10);
 }
 
 let sinceDate = getDefaultSinceDate();
+let isCustomSinceDate = false;
 
 if (sinceInput) {
   sinceInput.max = new Date().toISOString().slice(0, 10);
   sinceInput.value = sinceDate;
   sinceInput.addEventListener('change', (e) => {
     if (!e.target.value) return;
+    isCustomSinceDate = true;
     sinceDate = e.target.value;
     pollsContainer.innerHTML = `<div class="skeleton" style="height:420px"></div>`;
     loadAllData();
@@ -1030,7 +1032,20 @@ if (sinceInput) {
 
 async function loadAllData() {
   try {
-    pollsCache = await fetchLatestPolls(sinceDate);
+    const allPolls = await fetchLatestPolls('');
+
+    if (!isCustomSinceDate && allPolls.length > 0) {
+      const hasRecent = allPolls.some((p) => !p.date || p.date >= sinceDate);
+      if (!hasRecent && allPolls[0]?.date) {
+        sinceDate = String(allPolls[0].date).slice(0, 10);
+        if (sinceInput) sinceInput.value = sinceDate;
+      }
+    }
+
+    pollsCache = sinceDate
+      ? allPolls.filter((p) => !p.date || p.date >= sinceDate)
+      : allPolls;
+
     idxLists = 0;
     renderPolls(pollsCache);
   } catch (err) {
