@@ -965,7 +965,7 @@ function openDrawer(tab, param = null) {
       });
     }
 
-    const wmEl = document.querySelector('#candidate-focus-card [data-focus-logo]');
+    const wmEl = drawerBody.querySelector('[data-focus-logo]');
     if (wmEl) {
       fetchPartyLogo(wmEl.dataset.focusLogo, wmEl.dataset.focusParty).then((imgUrl) => {
         if (imgUrl) wmEl.innerHTML = `<img src="${escapeHtml(imgUrl)}" alt="" aria-hidden="true" />`;
