@@ -5,7 +5,7 @@ import {
   COALITIONS,
   PARTIES,
   INSTITUTES_INFO,
-} from './config.js?v=2';
+} from './config.js?v=3';
 import { fetchLatestPolls, fetchLeaderPhoto, fetchPartyLogo } from './api-polls.js?v=5';
 import { simulateSeats } from './simulator.js';
 

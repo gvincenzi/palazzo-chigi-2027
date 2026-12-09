@@ -1,5 +1,5 @@
 // js/simulator.js
-import { ELECTION_CONFIG, COALITIONS } from './config.js?v=2';
+import { ELECTION_CONFIG, COALITIONS } from './config.js?v=3';
 
 /**
  * Ripartizione proporzionale con metodo dei quozienti naturali e maggiori resti (Hare-Niemeyer)

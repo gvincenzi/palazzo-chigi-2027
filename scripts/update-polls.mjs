@@ -23,6 +23,7 @@ const PARTY_HEADERS = [
   { keys: ['iv'], name: 'Italia Viva' },
   { keys: ['+e', '+eu', '+europa'], name: '+Europa' },
   { keys: ['nm'], name: 'Noi Moderati' },
+  { keys: ['fn'], name: 'Futuro Nazionale' },
 ];
 
 function stripTags(html) {
