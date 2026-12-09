@@ -19,9 +19,9 @@ const PARTY_HEADERS = [
   { keys: ['fi'], name: 'Forza Italia' },
   { keys: ['lega'], name: 'Lega' },
   { keys: ['avs'], name: 'Alleanza Verdi e Sinistra' },
-  { keys: ['az', 'azione'], name: 'Azione' },
+  { keys: ['a', 'az', 'azione'], name: 'Azione' },
   { keys: ['iv'], name: 'Italia Viva' },
-  { keys: ['+eu', '+europa'], name: '+Europa' },
+  { keys: ['+e', '+eu', '+europa'], name: '+Europa' },
   { keys: ['nm'], name: 'Noi Moderati' },
 ];
 
@@ -68,6 +68,12 @@ function findHeaderMapping(rows) {
     const cells = [...rows[r].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gis)].map((m) => stripTags(m[1]));
     const lower = cells.map((c) => c.toLowerCase());
 
+    // Salta la tabella degli aggregatori (es. "Polling aggregator")
+    if (lower.some((h) => h.includes('aggregator'))) return null;
+
+    const firmIdx = lower.findIndex((h) => h.includes('firm') || h.includes('institute') || h.includes('pollster'));
+    if (firmIdx === -1) continue;
+
     const colMap = PARTY_HEADERS.map((p) => ({
       name: p.name,
       idx: cells.findIndex((h) => matchPartyHeader(h, p.keys)),
@@ -75,7 +81,6 @@ function findHeaderMapping(rows) {
 
     if (colMap.length >= 5) {
       const dateIdx = lower.findIndex((h) => h.includes('date') || h.includes('fieldwork'));
-      const firmIdx = lower.findIndex((h) => h.includes('firm') || h.includes('institute') || h.includes('pollster'));
       const clientIdx = lower.findIndex((h) => h.includes('client') || h.includes('source'));
       const sampleIdx = lower.findIndex((h) => h.includes('sample'));
 
@@ -83,7 +88,7 @@ function findHeaderMapping(rows) {
         headerRowIdx: r,
         headers: cells,
         dateIdx: dateIdx !== -1 ? dateIdx : 0,
-        firmIdx: firmIdx !== -1 ? firmIdx : 1,
+        firmIdx,
         clientIdx,
         sampleIdx,
         colMap,
@@ -118,19 +123,16 @@ async function run() {
   }
 
   if (!targetRows || !mapping) {
-    throw new Error('Tabella sondaggi non trovata');
+    throw new Error('Tabella sondaggi nazionali non trovata');
   }
 
   const polls = [];
   let currentYear = String(new Date().getFullYear());
-  let sampleDebugRow = null;
 
   for (const rowHtml of targetRows.slice(mapping.headerRowIdx + 1)) {
-    // Salta le righe di sola intestazione/colori (senza <td>)
     if (!/<td/i.test(rowHtml)) continue;
 
     const cells = [...rowHtml.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/gis)].map((m) => stripTags(m[1]));
-    if (!sampleDebugRow && cells.length >= 5) sampleDebugRow = cells;
 
     if (cells.length <= 2 && /^\s*202\d\s*$/.test(cells[0] || '')) {
       currentYear = cells[0].trim();
@@ -170,9 +172,7 @@ async function run() {
   }
 
   if (polls.length === 0) {
-    console.log('Headers rilevati:', JSON.stringify(mapping.headers));
-    console.log('Indici -> date:', mapping.dateIdx, 'firm:', mapping.firmIdx, 'colMap:', JSON.stringify(mapping.colMap));
-    console.log('Prima riga dati:', JSON.stringify(sampleDebugRow));
+    console.log('Nessun sondaggio valido estratto.');
     return;
   }
 
