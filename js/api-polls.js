@@ -1,6 +1,6 @@
 // js/api-polls.js
 import { storage } from './storage.js';
-import { resolveParty } from './config.js?v=3';
+import { resolveParty } from './config.js?v=4';
 
 /**
  * Carica e normalizza i sondaggi da ./data/polls.json

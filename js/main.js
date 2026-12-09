@@ -5,7 +5,7 @@ import {
   COALITIONS,
   PARTIES,
   INSTITUTES_INFO,
-} from './config.js?v=3';
+} from './config.js?v=4';
 import { fetchLatestPolls, fetchLeaderPhoto, fetchPartyLogo } from './api-polls.js?v=5';
 import { simulateSeats } from './simulator.js';
 
@@ -509,9 +509,9 @@ function buildSimulatorHtml(rawPolls) {
                 <span><strong>${escapeHtml(p.name)}</strong></span>
                 <select data-override-party="${escapeHtml(p.id)}">
                   <option value="csx" ${currentCoal === 'csx' ? 'selected' : ''}>Centrosinistra</option>
-                  <option value="m5s" ${currentCoal === 'm5s' ? 'selected' : ''}>Corsa autonoma (M5S)</option>
                   <option value="terzo" ${currentCoal === 'terzo' ? 'selected' : ''}>Area Liberale / Centro</option>
                   <option value="cdx" ${currentCoal === 'cdx' ? 'selected' : ''}>Centrodestra</option>
+                  <option value="solo" ${currentCoal === 'solo' ? 'selected' : ''}>Corsa autonoma</option>
                 </select>
               </div>
             `;

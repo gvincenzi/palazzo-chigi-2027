@@ -32,9 +32,7 @@ export const ELECTION_CONFIG = {
 export const COALITIONS = {
   cdx: { id: 'cdx', name: 'Centrodestra', color: '#0284c7', order: 1 },
   csx: { id: 'csx', name: 'Centrosinistra', color: '#ef4444', order: 2 },
-  m5s: { id: 'm5s', name: 'M5S (Autonomo)', color: '#eab308', order: 3 },
-  terzo: { id: 'terzo', name: 'Area Liberale / Centro', color: '#8b5cf6', order: 4 },
-  fn: { id: 'fn', name: 'Futuro Nazionale', color: '#1e293b', order: 5 },
+  terzo: { id: 'terzo', name: 'Area Liberale / Centro', color: '#8b5cf6', order: 3 },
   altri: { id: 'altri', name: 'Altre liste', color: '#64748b', order: 6 },
 };
 
@@ -148,8 +146,8 @@ export const PARTIES = [
     name: 'Futuro Nazionale',
     shortName: 'FN',
     leader: 'Roberto Vannacci',
-    color: '#1e293b',
-    defaultCoalition: 'fn',
+    color: '#475569',
+    defaultCoalition: 'solo',
     hinge: true,
     aliases: ['fn', 'futuro nazionale', 'vannacci'],
     wikiPage: 'Futuro_Nazionale',

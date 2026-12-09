@@ -1,5 +1,5 @@
 // js/simulator.js
-import { ELECTION_CONFIG, COALITIONS } from './config.js?v=3';
+import { ELECTION_CONFIG, COALITIONS } from './config.js?v=4';
 
 /**
  * Ripartizione proporzionale con metodo dei quozienti naturali e maggiori resti (Hare-Niemeyer)
@@ -53,8 +53,12 @@ export function simulateSeats(poll, chamberKey = 'camera', coalitionOverrides = 
   const coalMap = new Map();
 
   for (const cand of poll.candidates) {
-    const coalId = coalitionOverrides[cand.id] || cand.defaultCoalition || 'altri';
-    const coalMeta = COALITIONS[coalId] || COALITIONS.altri;
+    const rawCoalId = coalitionOverrides[cand.id] || cand.defaultCoalition || 'altri';
+    const isSolo = rawCoalId === 'solo';
+    const coalId = isSolo ? `solo_${cand.id}` : rawCoalId;
+    const coalMeta = isSolo
+      ? { id: coalId, name: cand.name, color: cand.color, order: 4 }
+      : (COALITIONS[coalId] || COALITIONS.altri);
 
     if (!coalMap.has(coalId)) {
       coalMap.set(coalId, {
