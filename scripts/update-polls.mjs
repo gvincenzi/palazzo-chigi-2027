@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const WIKI_API =
-  'https://en.wikipedia.org/w/api.php?action=parse&page=Opinion_polling_for_the_next_Italian_general_election&prop=text&section=1&format=json';
+  'https://en.wikipedia.org/w/api.php?action=parse&page=Opinion_polling_for_the_next_Italian_general_election&prop=text&redirects=1&format=json';
 
 const DATA_FILE = path.resolve('data/polls.json');
 
@@ -11,6 +11,19 @@ const MONTHS = {
   jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
   jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
 };
+
+const PARTY_HEADERS = [
+  { key: 'fdi', name: "Fratelli d'Italia" },
+  { key: 'pd', name: 'Partito Democratico' },
+  { key: 'm5s', name: 'Movimento 5 Stelle' },
+  { key: 'fi', name: 'Forza Italia' },
+  { key: 'lega', name: 'Lega' },
+  { key: 'avs', name: 'Alleanza Verdi e Sinistra' },
+  { key: 'az', name: 'Azione' },
+  { key: 'iv', name: 'Italia Viva' },
+  { key: '+eu', name: '+Europa' },
+  { key: 'nm', name: 'Noi Moderati' },
+];
 
 function stripTags(html) {
   return html
@@ -38,6 +51,21 @@ function parseScore(raw) {
   return !isNaN(num) && num > 0 && num < 80 ? num : null;
 }
 
+function findHeaderMapping(rows) {
+  for (let r = 0; r < Math.min(3, rows.length); r += 1) {
+    const cells = [...rows[r].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gis)].map((m) => stripTags(m[1]));
+    const colMap = PARTY_HEADERS.map((p) => ({
+      name: p.name,
+      idx: cells.findIndex((h) => h.toLowerCase().includes(p.key)),
+    })).filter((c) => c.idx !== -1);
+
+    if (colMap.length >= 5) {
+      return { headerRowIdx: r, colMap };
+    }
+  }
+  return null;
+}
+
 async function run() {
   const res = await fetch(WIKI_API, {
     headers: { 'User-Agent': 'PalazzoChigi2027Bot/1.0 (https://github.com/gvincenzi/palazzo-chigi-2027)' },
@@ -45,45 +73,36 @@ async function run() {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
   const json = await res.json();
+  if (json.error) throw new Error(json.error.info || 'Errore API Wikipedia');
+
   const html = json?.parse?.text?.['*'];
-  if (!html) throw new Error('Tabella non trovata nella risposta API');
+  if (!html) throw new Error('Contenuto pagina non trovato nella risposta API');
 
-  const tableMatch = html.match(/<table[^>]*class="[^"]*wikitable[^"]*"[^>]*>(.*?)<\/table>/is);
-  if (!tableMatch) throw new Error('Nessuna wikitable trovata');
+  const tables = [...html.matchAll(/<table[^>]*class="[^"]*wikitable[^"]*"[^>]*>(.*?)<\/table>/gis)].map((m) => m[1]);
+  if (!tables.length) throw new Error('Nessuna wikitable trovata nella pagina');
 
-  const rows = [...tableMatch[1].matchAll(/<tr[^>]*>(.*?)<\/tr>/gis)].map((m) => m[1]);
-  if (rows.length < 3) throw new Error('Tabella troppo corta');
+  let targetRows = null;
+  let mapping = null;
 
-  // Estrae le intestazioni per mappare le colonne dei partiti
-  const headerCells = [...rows[0].matchAll(/<th[^>]*>(.*?)<\/th>/gis)].map((m) => stripTags(m[1]));
+  for (const tableHtml of tables) {
+    const rows = [...tableHtml.matchAll(/<tr[^>]*>(.*?)<\/tr>/gis)].map((m) => m[1]);
+    const found = findHeaderMapping(rows);
+    if (found) {
+      targetRows = rows;
+      mapping = found;
+      break;
+    }
+  }
 
-  const PARTY_HEADERS = [
-    { key: 'FdI', name: "Fratelli d'Italia" },
-    { key: 'PD', name: 'Partito Democratico' },
-    { key: 'M5S', name: 'Movimento 5 Stelle' },
-    { key: 'FI', name: 'Forza Italia' },
-    { key: 'Lega', name: 'Lega' },
-    { key: 'AVS', name: 'Alleanza Verdi e Sinistra' },
-    { key: 'Az', name: 'Azione' },
-    { key: 'IV', name: 'Italia Viva' },
-    { key: '+Eu', name: '+Europa' },
-    { key: 'NM', name: 'Noi Moderati' },
-  ];
-
-  const colMap = PARTY_HEADERS.map((p) => ({
-    name: p.name,
-    idx: headerCells.findIndex((h) => h.toLowerCase().includes(p.key.toLowerCase())),
-  })).filter((c) => c.idx !== -1);
-
-  if (colMap.length < 4) {
-    throw new Error(`Mappatura colonne insufficiente (${colMap.length})`);
+  if (!targetRows || !mapping) {
+    throw new Error('Tabella sondaggi nazionali non trovata tra le tabelle della pagina');
   }
 
   const polls = [];
 
-  for (const rowHtml of rows.slice(1)) {
+  for (const rowHtml of targetRows.slice(mapping.headerRowIdx + 1)) {
     const cells = [...rowHtml.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/gis)].map((m) => stripTags(m[1]));
-    if (cells.length < colMap.length + 2) continue;
+    if (cells.length < mapping.colMap.length + 2) continue;
 
     const date = parseDate(cells[0]);
     const institute = cells[1]?.replace(/\[.*?\]/g, '').trim();
@@ -93,7 +112,7 @@ async function run() {
     const sample = sampleRaw ? parseInt(sampleRaw, 10) : null;
 
     const results = [];
-    for (const col of colMap) {
+    for (const col of mapping.colMap) {
       const score = parseScore(cells[col.idx]);
       if (score !== null) results.push({ party: col.name, score });
     }
@@ -113,11 +132,10 @@ async function run() {
   }
 
   if (polls.length === 0) {
-    console.log('Nessun nuovo sondaggio estratto, file esistente mantenuto.');
+    console.log('Nessun sondaggio valido estratto, file esistente mantenuto.');
     return;
   }
 
-  // Ordina dal più recente e rimuove eventuali duplicati per id
   const unique = Array.from(new Map(polls.map((p) => [p.id, p])).values())
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 60);
@@ -133,5 +151,5 @@ async function run() {
 
 run().catch((err) => {
   console.error('Aggiornamento saltato:', err.message);
-  process.exit(0); // Non fa fallire la action se la pagina cambia struttura temporaneamente
+  process.exit(0);
 });
