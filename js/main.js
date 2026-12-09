@@ -1009,7 +1009,13 @@ function closeDrawer() {
 /* ==========================================
    5. CARICAMENTO INIZIALE & EVENTI
    ========================================== */
-let sinceDate = '2026-03-01';
+function getDefaultSinceDate() {
+  const d = new Date();
+  d.setDate(d.getDate() - 30);
+  return d.toISOString().slice(0, 10);
+}
+
+let sinceDate = getDefaultSinceDate();
 
 if (sinceInput) {
   sinceInput.max = new Date().toISOString().slice(0, 10);

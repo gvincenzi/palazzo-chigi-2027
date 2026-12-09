@@ -1,0 +1,36 @@
+name: Aggiorna Sondaggi 2027
+
+on:
+  schedule:
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-polls:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Esegui script aggiornamento sondaggi
+        run: node scripts/update-polls.mjs
+
+      - name: Commit e push se ci sono nuovi dati
+        run: |
+          if [ -n "$(git status --porcelain data/polls.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/polls.json
+            git commit -m "chore: aggiornamento automatico sondaggi"
+            git push
+          else
+            echo "Nessuna modifica a data/polls.json"
+          fi
