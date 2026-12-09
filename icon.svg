@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="squircle">
+      <rect width="512" height="512" rx="112" />
+    </clipPath>
+
+    <radialGradient id="glow-green" cx="0.18" cy="0.18" r="0.65">
+      <stop offset="0%" stop-color="#008C45" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#070913" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glow-red" cx="0.85" cy="0.85" r="0.6">
+      <stop offset="0%" stop-color="#CD212A" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#070913" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="bar-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#008C45" />
+    </linearGradient>
+
+    <linearGradient id="bar-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#CD212A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sfondo Cockpit Dark + Bagliori Aurora Tricolore -->
+  <g clip-path="url(#squircle)">
+    <rect width="512" height="512" fill="#070913" />
+    <rect width="512" height="512" fill="url(#glow-green)" />
+    <rect width="512" height="512" fill="url(#glow-red)" />
+  </g>
+
+  <!-- Bordo sottile stile Glassmorphism -->
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4" />
+
+  <!-- Barre Sondaggio / Podio Tricolore Italiano -->
+  <rect x="128" y="138" width="68" height="184" rx="18" fill="url(#bar-green)" />
+  <rect x="222" y="84" width="68" height="238" rx="18" fill="#F8FAFC" />
+  <rect x="316" y="174" width="68" height="148" rx="18" fill="url(#bar-red)" />
+
+  <!-- Linea di base -->
+  <rect x="116" y="340" width="280" height="8" rx="4" fill="rgba(255,255,255,0.22)" />
+
+  <!-- Anno 2027 -->
+  <text x="261" y="422" text-anchor="middle" fill="#F8FAFC"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="72" font-weight="800" letter-spacing="10">2027</text>
+</svg>

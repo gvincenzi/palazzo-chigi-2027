@@ -1,0 +1,23 @@
+{
+  "name": "Palazzo Chigi 2027 — Osservatorio elettorale",
+  "short_name": "Palazzo Chigi 2027",
+  "description": "Dashboard open source per seguire sondaggi, coalizioni e proiezioni dei seggi verso le elezioni politiche italiane 2027.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070913",
+  "theme_color": "#070913",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

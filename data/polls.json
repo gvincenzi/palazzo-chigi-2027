@@ -1,0 +1,105 @@
+{
+  "lastUpdated": "2026-04-14T08:00:00Z",
+  "polls": [
+    {
+      "id": "2026-04-13-swg",
+      "date": "2026-04-13",
+      "institute": "SWG",
+      "client": "TG La7",
+      "sample": 1200,
+      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
+      "results": [
+        { "party": "Fratelli d'Italia", "score": 29.8 },
+        { "party": "Partito Democratico", "score": 22.4 },
+        { "party": "Movimento 5 Stelle", "score": 11.8 },
+        { "party": "Forza Italia", "score": 9.1 },
+        { "party": "Lega", "score": 8.4 },
+        { "party": "Alleanza Verdi e Sinistra", "score": 6.5 },
+        { "party": "Azione", "score": 3.3 },
+        { "party": "Italia Viva", "score": 2.6 },
+        { "party": "+Europa", "score": 1.9 },
+        { "party": "Noi Moderati", "score": 1.1 }
+      ]
+    },
+    {
+      "id": "2026-04-11-tecne",
+      "date": "2026-04-11",
+      "institute": "Tecnè",
+      "client": "Mediaset",
+      "sample": 1000,
+      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
+      "results": [
+        { "party": "Fratelli d'Italia", "score": 29.5 },
+        { "party": "Partito Democratico", "score": 21.9 },
+        { "party": "Movimento 5 Stelle", "score": 11.5 },
+        { "party": "Forza Italia", "score": 10.6 },
+        { "party": "Lega", "score": 8.2 },
+        { "party": "Alleanza Verdi e Sinistra", "score": 6.1 },
+        { "party": "Azione", "score": 3.4 },
+        { "party": "Italia Viva", "score": 2.4 },
+        { "party": "+Europa", "score": 1.8 },
+        { "party": "Noi Moderati", "score": 1.0 }
+      ]
+    },
+    {
+      "id": "2026-04-09-youtrend",
+      "date": "2026-04-09",
+      "institute": "Quorum / YouTrend",
+      "client": "Sky TG24",
+      "sample": 802,
+      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
+      "results": [
+        { "party": "Fratelli d'Italia", "score": 29.2 },
+        { "party": "Partito Democratico", "score": 22.8 },
+        { "party": "Movimento 5 Stelle", "score": 12.1 },
+        { "party": "Forza Italia", "score": 9.3 },
+        { "party": "Lega", "score": 8.5 },
+        { "party": "Alleanza Verdi e Sinistra", "score": 6.4 },
+        { "party": "Azione", "score": 3.1 },
+        { "party": "Italia Viva", "score": 2.5 },
+        { "party": "+Europa", "score": 2.0 },
+        { "party": "Noi Moderati", "score": 1.2 }
+      ]
+    },
+    {
+      "id": "2026-04-06-swg",
+      "date": "2026-04-06",
+      "institute": "SWG",
+      "client": "TG La7",
+      "sample": 1200,
+      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
+      "results": [
+        { "party": "Fratelli d'Italia", "score": 30.0 },
+        { "party": "Partito Democratico", "score": 22.1 },
+        { "party": "Movimento 5 Stelle", "score": 11.6 },
+        { "party": "Forza Italia", "score": 9.0 },
+        { "party": "Lega", "score": 8.6 },
+        { "party": "Alleanza Verdi e Sinistra", "score": 6.6 },
+        { "party": "Azione", "score": 3.2 },
+        { "party": "Italia Viva", "score": 2.5 },
+        { "party": "+Europa", "score": 1.9 },
+        { "party": "Noi Moderati", "score": 1.1 }
+      ]
+    },
+    {
+      "id": "2026-03-30-ipsos",
+      "date": "2026-03-30",
+      "institute": "Ipsos",
+      "client": "Corriere della Sera",
+      "sample": 1000,
+      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
+      "results": [
+        { "party": "Fratelli d'Italia", "score": 28.9 },
+        { "party": "Partito Democratico", "score": 22.5 },
+        { "party": "Movimento 5 Stelle", "score": 12.4 },
+        { "party": "Forza Italia", "score": 9.4 },
+        { "party": "Lega", "score": 8.1 },
+        { "party": "Alleanza Verdi e Sinistra", "score": 6.3 },
+        { "party": "Azione", "score": 3.0 },
+        { "party": "Italia Viva", "score": 2.7 },
+        { "party": "+Europa", "score": 2.1 },
+        { "party": "Noi Moderati", "score": 1.0 }
+      ]
+    }
+  ]
+}
