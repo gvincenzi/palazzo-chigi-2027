@@ -1,6 +1,60 @@
 {
-  "lastUpdated": "2026-12-17T04:53:11.332Z",
+  "lastUpdated": "2026-12-17T17:43:39.148Z",
   "polls": [
+    {
+      "id": "2026-12-15-lab21",
+      "date": "2026-12-15",
+      "institute": "Lab21",
+      "client": "",
+      "sample": 1007,
+      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
+      "results": [
+        {
+          "party": "Fratelli d'Italia",
+          "score": 28.3
+        },
+        {
+          "party": "Partito Democratico",
+          "score": 19.6
+        },
+        {
+          "party": "Movimento 5 Stelle",
+          "score": 13.1
+        },
+        {
+          "party": "Forza Italia",
+          "score": 6.4
+        },
+        {
+          "party": "Lega",
+          "score": 5.7
+        },
+        {
+          "party": "Alleanza Verdi e Sinistra",
+          "score": 6.1
+        },
+        {
+          "party": "Azione",
+          "score": 4.4
+        },
+        {
+          "party": "Italia Viva",
+          "score": 2.3
+        },
+        {
+          "party": "+Europa",
+          "score": 1.2
+        },
+        {
+          "party": "Noi Moderati",
+          "score": 1.1
+        },
+        {
+          "party": "Futuro Nazionale",
+          "score": 6.6
+        }
+      ]
+    },
     {
       "id": "2026-12-14-quorum",
       "date": "2026-12-14",
@@ -3128,60 +3182,6 @@
         {
           "party": "Futuro Nazionale",
           "score": 7.5
-        }
-      ]
-    },
-    {
-      "id": "2026-10-22-lab21",
-      "date": "2026-10-22",
-      "institute": "Lab21",
-      "client": "",
-      "sample": 5406,
-      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
-      "results": [
-        {
-          "party": "Fratelli d'Italia",
-          "score": 28.4
-        },
-        {
-          "party": "Partito Democratico",
-          "score": 20
-        },
-        {
-          "party": "Movimento 5 Stelle",
-          "score": 13.2
-        },
-        {
-          "party": "Forza Italia",
-          "score": 6.8
-        },
-        {
-          "party": "Lega",
-          "score": 5.7
-        },
-        {
-          "party": "Alleanza Verdi e Sinistra",
-          "score": 5.6
-        },
-        {
-          "party": "Azione",
-          "score": 3
-        },
-        {
-          "party": "Italia Viva",
-          "score": 2.6
-        },
-        {
-          "party": "+Europa",
-          "score": 1
-        },
-        {
-          "party": "Noi Moderati",
-          "score": 0.9
-        },
-        {
-          "party": "Futuro Nazionale",
-          "score": 7.9
         }
       ]
     }
