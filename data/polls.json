@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-12-31T19:34:53.689Z",
+  "lastUpdated": "2027-01-01T05:40:02.867Z",
   "polls": [
     {
-      "id": "2026-12-31-termometropo",
-      "date": "2026-12-31",
+      "id": "2027-12-31-termometropo",
+      "date": "2027-12-31",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 4400,
@@ -56,8 +56,8 @@
       ]
     },
     {
-      "id": "2026-12-24-termometropo",
-      "date": "2026-12-24",
+      "id": "2027-12-24-termometropo",
+      "date": "2027-12-24",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 3900,
@@ -110,8 +110,62 @@
       ]
     },
     {
-      "id": "2026-12-21-quorum",
-      "date": "2026-12-21",
+      "id": "2027-12-22-lab21",
+      "date": "2027-12-22",
+      "institute": "Lab21",
+      "client": "",
+      "sample": 1013,
+      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
+      "results": [
+        {
+          "party": "Fratelli d'Italia",
+          "score": 28.3
+        },
+        {
+          "party": "Partito Democratico",
+          "score": 19.5
+        },
+        {
+          "party": "Movimento 5 Stelle",
+          "score": 13
+        },
+        {
+          "party": "Forza Italia",
+          "score": 6.5
+        },
+        {
+          "party": "Lega",
+          "score": 5.6
+        },
+        {
+          "party": "Alleanza Verdi e Sinistra",
+          "score": 6
+        },
+        {
+          "party": "Azione",
+          "score": 4.3
+        },
+        {
+          "party": "Italia Viva",
+          "score": 2.4
+        },
+        {
+          "party": "+Europa",
+          "score": 1.2
+        },
+        {
+          "party": "Noi Moderati",
+          "score": 1
+        },
+        {
+          "party": "Futuro Nazionale",
+          "score": 6.6
+        }
+      ]
+    },
+    {
+      "id": "2027-12-21-quorum",
+      "date": "2027-12-21",
       "institute": "Quorum",
       "client": "",
       "sample": 1610,
@@ -156,8 +210,8 @@
       ]
     },
     {
-      "id": "2026-12-21-swg",
-      "date": "2026-12-21",
+      "id": "2027-12-21-swg",
+      "date": "2027-12-21",
       "institute": "SWG",
       "client": "",
       "sample": 1200,
@@ -210,8 +264,8 @@
       ]
     },
     {
-      "id": "2026-12-18-demopolis",
-      "date": "2026-12-18",
+      "id": "2027-12-18-demopolis",
+      "date": "2027-12-18",
       "institute": "Demopolis",
       "client": "",
       "sample": 2000,
@@ -256,8 +310,8 @@
       ]
     },
     {
-      "id": "2026-12-17-termometropo",
-      "date": "2026-12-17",
+      "id": "2027-12-17-termometropo",
+      "date": "2027-12-17",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 4100,
@@ -310,8 +364,8 @@
       ]
     },
     {
-      "id": "2026-12-17-ipsos",
-      "date": "2026-12-17",
+      "id": "2027-12-17-ipsos",
+      "date": "2027-12-17",
       "institute": "Ipsos",
       "client": "",
       "sample": 1000,
@@ -364,8 +418,8 @@
       ]
     },
     {
-      "id": "2026-12-16-izi",
-      "date": "2026-12-16",
+      "id": "2027-12-16-izi",
+      "date": "2027-12-16",
       "institute": "Izi",
       "client": "",
       "sample": 1021,
@@ -418,8 +472,8 @@
       ]
     },
     {
-      "id": "2026-12-15-piepoli",
-      "date": "2026-12-15",
+      "id": "2027-12-15-piepoli",
+      "date": "2027-12-15",
       "institute": "Piepoli",
       "client": "",
       "sample": 500,
@@ -472,8 +526,8 @@
       ]
     },
     {
-      "id": "2026-12-15-emg",
-      "date": "2026-12-15",
+      "id": "2027-12-15-emg",
+      "date": "2027-12-15",
       "institute": "EMG",
       "client": "",
       "sample": 1000,
@@ -526,8 +580,8 @@
       ]
     },
     {
-      "id": "2026-12-15-lab21",
-      "date": "2026-12-15",
+      "id": "2027-12-15-lab21",
+      "date": "2027-12-15",
       "institute": "Lab21",
       "client": "",
       "sample": 1007,
@@ -580,8 +634,8 @@
       ]
     },
     {
-      "id": "2026-12-14-quorum",
-      "date": "2026-12-14",
+      "id": "2027-12-14-quorum",
+      "date": "2027-12-14",
       "institute": "Quorum",
       "client": "",
       "sample": 808,
@@ -626,8 +680,8 @@
       ]
     },
     {
-      "id": "2026-12-14-ix",
-      "date": "2026-12-14",
+      "id": "2027-12-14-ix",
+      "date": "2027-12-14",
       "institute": "Ixè",
       "client": "",
       "sample": 800,
@@ -672,8 +726,8 @@
       ]
     },
     {
-      "id": "2026-12-14-swg",
-      "date": "2026-12-14",
+      "id": "2027-12-14-swg",
+      "date": "2027-12-14",
       "institute": "SWG",
       "client": "",
       "sample": 1200,
@@ -726,8 +780,8 @@
       ]
     },
     {
-      "id": "2026-12-11-sigmapiave",
-      "date": "2026-12-11",
+      "id": "2027-12-11-sigmapiave",
+      "date": "2027-12-11",
       "institute": "Sigma Piave",
       "client": "",
       "sample": 800,
@@ -780,8 +834,8 @@
       ]
     },
     {
-      "id": "2026-12-11-piepoli",
-      "date": "2026-12-11",
+      "id": "2027-12-11-piepoli",
+      "date": "2027-12-11",
       "institute": "Piepoli",
       "client": "",
       "sample": 500,
@@ -834,8 +888,8 @@
       ]
     },
     {
-      "id": "2026-12-11-termometropo",
-      "date": "2026-12-11",
+      "id": "2027-12-11-termometropo",
+      "date": "2027-12-11",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 4300,
@@ -888,8 +942,8 @@
       ]
     },
     {
-      "id": "2026-12-09-onlynumbers",
-      "date": "2026-12-09",
+      "id": "2027-12-09-onlynumbers",
+      "date": "2027-12-09",
       "institute": "Only Numbers",
       "client": "",
       "sample": 1000,
@@ -942,8 +996,8 @@
       ]
     },
     {
-      "id": "2026-12-09-bidimedia",
-      "date": "2026-12-09",
+      "id": "2027-12-09-bidimedia",
+      "date": "2027-12-09",
       "institute": "BiDiMedia",
       "client": "",
       "sample": 1000,
@@ -996,8 +1050,8 @@
       ]
     },
     {
-      "id": "2026-12-08-lab21",
-      "date": "2026-12-08",
+      "id": "2027-12-08-lab21",
+      "date": "2027-12-08",
       "institute": "Lab21",
       "client": "",
       "sample": 1019,
@@ -1050,8 +1104,8 @@
       ]
     },
     {
-      "id": "2026-12-07-swg",
-      "date": "2026-12-07",
+      "id": "2027-12-07-swg",
+      "date": "2027-12-07",
       "institute": "SWG",
       "client": "",
       "sample": 1200,
@@ -1104,8 +1158,8 @@
       ]
     },
     {
-      "id": "2026-12-04-termometropo",
-      "date": "2026-12-04",
+      "id": "2027-12-04-termometropo",
+      "date": "2027-12-04",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 4000,
@@ -1158,8 +1212,8 @@
       ]
     },
     {
-      "id": "2026-12-03-onlynumbers",
-      "date": "2026-12-03",
+      "id": "2027-12-03-onlynumbers",
+      "date": "2027-12-03",
       "institute": "Only Numbers",
       "client": "",
       "sample": 800,
@@ -1212,8 +1266,8 @@
       ]
     },
     {
-      "id": "2026-11-30-emg",
-      "date": "2026-11-30",
+      "id": "2027-11-30-emg",
+      "date": "2027-11-30",
       "institute": "EMG",
       "client": "",
       "sample": 1000,
@@ -1266,8 +1320,8 @@
       ]
     },
     {
-      "id": "2026-11-30-onlynumbers",
-      "date": "2026-11-30",
+      "id": "2027-11-30-onlynumbers",
+      "date": "2027-11-30",
       "institute": "Only Numbers",
       "client": "",
       "sample": 1000,
@@ -1320,8 +1374,8 @@
       ]
     },
     {
-      "id": "2026-11-30-piepoli",
-      "date": "2026-11-30",
+      "id": "2027-11-30-piepoli",
+      "date": "2027-11-30",
       "institute": "Piepoli",
       "client": "",
       "sample": 513,
@@ -1374,8 +1428,8 @@
       ]
     },
     {
-      "id": "2026-11-30-quorum",
-      "date": "2026-11-30",
+      "id": "2027-11-30-quorum",
+      "date": "2027-11-30",
       "institute": "Quorum",
       "client": "",
       "sample": 1610,
@@ -1424,8 +1478,8 @@
       ]
     },
     {
-      "id": "2026-11-30-swg",
-      "date": "2026-11-30",
+      "id": "2027-11-30-swg",
+      "date": "2027-11-30",
       "institute": "SWG",
       "client": "",
       "sample": 1200,
@@ -1478,8 +1532,8 @@
       ]
     },
     {
-      "id": "2026-11-26-tecn",
-      "date": "2026-11-26",
+      "id": "2027-11-26-tecn",
+      "date": "2027-11-26",
       "institute": "Tecnè",
       "client": "",
       "sample": 3001,
@@ -1532,8 +1586,8 @@
       ]
     },
     {
-      "id": "2026-11-26-onlynumbers",
-      "date": "2026-11-26",
+      "id": "2027-11-26-onlynumbers",
+      "date": "2027-11-26",
       "institute": "Only Numbers",
       "client": "",
       "sample": 800,
@@ -1586,8 +1640,8 @@
       ]
     },
     {
-      "id": "2026-11-26-termometropo",
-      "date": "2026-11-26",
+      "id": "2027-11-26-termometropo",
+      "date": "2027-11-26",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 4100,
@@ -1640,8 +1694,8 @@
       ]
     },
     {
-      "id": "2026-11-25-lab21",
-      "date": "2026-11-25",
+      "id": "2027-11-25-lab21",
+      "date": "2027-11-25",
       "institute": "Lab21",
       "client": "",
       "sample": 1011,
@@ -1694,8 +1748,8 @@
       ]
     },
     {
-      "id": "2026-11-25-piepoli",
-      "date": "2026-11-25",
+      "id": "2027-11-25-piepoli",
+      "date": "2027-11-25",
       "institute": "Piepoli",
       "client": "",
       "sample": 500,
@@ -1748,8 +1802,8 @@
       ]
     },
     {
-      "id": "2026-11-25-eumetra",
-      "date": "2026-11-25",
+      "id": "2027-11-25-eumetra",
+      "date": "2027-11-25",
       "institute": "Eumetra",
       "client": "",
       "sample": 800,
@@ -1802,8 +1856,8 @@
       ]
     },
     {
-      "id": "2026-11-25-ipsos",
-      "date": "2026-11-25",
+      "id": "2027-11-25-ipsos",
+      "date": "2027-11-25",
       "institute": "Ipsos",
       "client": "",
       "sample": 1000,
@@ -1856,8 +1910,8 @@
       ]
     },
     {
-      "id": "2026-11-24-lab21",
-      "date": "2026-11-24",
+      "id": "2027-11-24-lab21",
+      "date": "2027-11-24",
       "institute": "Lab21",
       "client": "",
       "sample": 1009,
@@ -1910,8 +1964,8 @@
       ]
     },
     {
-      "id": "2026-11-23-quorum",
-      "date": "2026-11-23",
+      "id": "2027-11-23-quorum",
+      "date": "2027-11-23",
       "institute": "Quorum",
       "client": "",
       "sample": 806,
@@ -1956,8 +2010,8 @@
       ]
     },
     {
-      "id": "2026-11-23-swg",
-      "date": "2026-11-23",
+      "id": "2027-11-23-swg",
+      "date": "2027-11-23",
       "institute": "SWG",
       "client": "",
       "sample": 1200,
@@ -2010,8 +2064,8 @@
       ]
     },
     {
-      "id": "2026-11-19-termometropo",
-      "date": "2026-11-19",
+      "id": "2027-11-19-termometropo",
+      "date": "2027-11-19",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 3400,
@@ -2064,8 +2118,8 @@
       ]
     },
     {
-      "id": "2026-11-18-eumetra",
-      "date": "2026-11-18",
+      "id": "2027-11-18-eumetra",
+      "date": "2027-11-18",
       "institute": "Eumetra",
       "client": "",
       "sample": 800,
@@ -2118,8 +2172,8 @@
       ]
     },
     {
-      "id": "2026-11-17-emg",
-      "date": "2026-11-17",
+      "id": "2027-11-17-emg",
+      "date": "2027-11-17",
       "institute": "EMG",
       "client": "",
       "sample": 1000,
@@ -2172,8 +2226,8 @@
       ]
     },
     {
-      "id": "2026-11-17-lab21",
-      "date": "2026-11-17",
+      "id": "2027-11-17-lab21",
+      "date": "2027-11-17",
       "institute": "Lab21",
       "client": "",
       "sample": 1006,
@@ -2226,8 +2280,8 @@
       ]
     },
     {
-      "id": "2026-11-16-piepoli",
-      "date": "2026-11-16",
+      "id": "2027-11-16-piepoli",
+      "date": "2027-11-16",
       "institute": "Piepoli",
       "client": "",
       "sample": 500,
@@ -2280,8 +2334,8 @@
       ]
     },
     {
-      "id": "2026-11-16-quorum",
-      "date": "2026-11-16",
+      "id": "2027-11-16-quorum",
+      "date": "2027-11-16",
       "institute": "Quorum",
       "client": "",
       "sample": 810,
@@ -2326,8 +2380,8 @@
       ]
     },
     {
-      "id": "2026-11-16-swg",
-      "date": "2026-11-16",
+      "id": "2027-11-16-swg",
+      "date": "2027-11-16",
       "institute": "SWG",
       "client": "",
       "sample": 1200,
@@ -2380,8 +2434,8 @@
       ]
     },
     {
-      "id": "2026-11-13-sigmapiave",
-      "date": "2026-11-13",
+      "id": "2027-11-13-sigmapiave",
+      "date": "2027-11-13",
       "institute": "Sigma Piave",
       "client": "",
       "sample": 800,
@@ -2434,8 +2488,8 @@
       ]
     },
     {
-      "id": "2026-11-12-termometropo",
-      "date": "2026-11-12",
+      "id": "2027-11-12-termometropo",
+      "date": "2027-11-12",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 3100,
@@ -2488,8 +2542,8 @@
       ]
     },
     {
-      "id": "2026-11-11-onlynumbers",
-      "date": "2026-11-11",
+      "id": "2027-11-11-onlynumbers",
+      "date": "2027-11-11",
       "institute": "Only Numbers",
       "client": "",
       "sample": 800,
@@ -2542,8 +2596,8 @@
       ]
     },
     {
-      "id": "2026-11-11-eumetra",
-      "date": "2026-11-11",
+      "id": "2027-11-11-eumetra",
+      "date": "2027-11-11",
       "institute": "Eumetra",
       "client": "",
       "sample": 800,
@@ -2596,8 +2650,8 @@
       ]
     },
     {
-      "id": "2026-11-11-bidimedia",
-      "date": "2026-11-11",
+      "id": "2027-11-11-bidimedia",
+      "date": "2027-11-11",
       "institute": "BiDiMedia",
       "client": "",
       "sample": 1000,
@@ -2650,8 +2704,8 @@
       ]
     },
     {
-      "id": "2026-11-09-quorum",
-      "date": "2026-11-09",
+      "id": "2027-11-09-quorum",
+      "date": "2027-11-09",
       "institute": "Quorum",
       "client": "",
       "sample": 810,
@@ -2696,8 +2750,8 @@
       ]
     },
     {
-      "id": "2026-11-09-swg",
-      "date": "2026-11-09",
+      "id": "2027-11-09-swg",
+      "date": "2027-11-09",
       "institute": "SWG",
       "client": "",
       "sample": 1200,
@@ -2750,8 +2804,8 @@
       ]
     },
     {
-      "id": "2026-11-09-ix",
-      "date": "2026-11-09",
+      "id": "2027-11-09-ix",
+      "date": "2027-11-09",
       "institute": "Ixè",
       "client": "",
       "sample": 1000,
@@ -2796,8 +2850,8 @@
       ]
     },
     {
-      "id": "2026-11-07-lab21",
-      "date": "2026-11-07",
+      "id": "2027-11-07-lab21",
+      "date": "2027-11-07",
       "institute": "Lab21",
       "client": "",
       "sample": 1402,
@@ -2850,8 +2904,8 @@
       ]
     },
     {
-      "id": "2026-11-05-onlynumbers",
-      "date": "2026-11-05",
+      "id": "2027-11-05-onlynumbers",
+      "date": "2027-11-05",
       "institute": "Only Numbers",
       "client": "",
       "sample": 800,
@@ -2904,8 +2958,8 @@
       ]
     },
     {
-      "id": "2026-11-05-termometropo",
-      "date": "2026-11-05",
+      "id": "2027-11-05-termometropo",
+      "date": "2027-11-05",
       "institute": "Termometro Politico",
       "client": "",
       "sample": 2400,
@@ -2958,8 +3012,8 @@
       ]
     },
     {
-      "id": "2026-11-04-eumetra",
-      "date": "2026-11-04",
+      "id": "2027-11-04-eumetra",
+      "date": "2027-11-04",
       "institute": "Eumetra",
       "client": "",
       "sample": 800,
@@ -3012,8 +3066,8 @@
       ]
     },
     {
-      "id": "2026-11-03-emg",
-      "date": "2026-11-03",
+      "id": "2027-11-03-emg",
+      "date": "2027-11-03",
       "institute": "EMG",
       "client": "",
       "sample": 1000,
@@ -3066,8 +3120,8 @@
       ]
     },
     {
-      "id": "2026-11-02-piepoli",
-      "date": "2026-11-02",
+      "id": "2027-11-02-piepoli",
+      "date": "2027-11-02",
       "institute": "Piepoli",
       "client": "",
       "sample": 500,
@@ -3116,60 +3170,6 @@
         {
           "party": "Futuro Nazionale",
           "score": 6.5
-        }
-      ]
-    },
-    {
-      "id": "2026-10-31-lab21",
-      "date": "2026-10-31",
-      "institute": "Lab21",
-      "client": "",
-      "sample": 1000,
-      "urlSource": "https://www.sondaggipoliticoelettorali.it/",
-      "results": [
-        {
-          "party": "Fratelli d'Italia",
-          "score": 28
-        },
-        {
-          "party": "Partito Democratico",
-          "score": 20.1
-        },
-        {
-          "party": "Movimento 5 Stelle",
-          "score": 12.9
-        },
-        {
-          "party": "Forza Italia",
-          "score": 6.8
-        },
-        {
-          "party": "Lega",
-          "score": 5.6
-        },
-        {
-          "party": "Alleanza Verdi e Sinistra",
-          "score": 5.7
-        },
-        {
-          "party": "Azione",
-          "score": 3.1
-        },
-        {
-          "party": "Italia Viva",
-          "score": 2.5
-        },
-        {
-          "party": "+Europa",
-          "score": 1.1
-        },
-        {
-          "party": "Noi Moderati",
-          "score": 0.9
-        },
-        {
-          "party": "Futuro Nazionale",
-          "score": 7
         }
       ]
     }
